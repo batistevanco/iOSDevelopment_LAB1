@@ -47,16 +47,96 @@ func divide(input1: Int, input2: Int) -> Double{
     return Double(input1/input2)
 }
 print(divide(input1: 5, input2: 6))
-print(divide(input1: 6, input2: 0))
+//print(divide(input1: 6, input2: 0))
 
-func calculate(numbers: Double...) -> (Double){
-    //aanvullen
+func calculate(numbers: Double...) -> (avg: Double, min: Double, max: Double, count: Int)? {
+    guard !numbers.isEmpty else {
+        return nil
+    }
+
+    let sum = numbers.reduce(0, +)
+    let avg = sum / Double(numbers.count)
+    let minValue = numbers.min()!
+    let maxValue = numbers.max()!
+    let count = numbers.count
+
+    return (avg, minValue, maxValue, count)
 }
 
-calculate(numbers: 10,0,5)
-calculate(numbers: 4,5,6,-3)
-calculate(numbers: -3)
-calculate()
+
+print(calculate(numbers: 10,0,5));<#default value#>
+print(calculate(numbers: 4,5,6,-3))
+print(calculate(numbers: -3))
+print(calculate())
+
+var x: Double = 10.0
+var y: Int = 3
+
+func increment(x: inout Double, y: inout Int) {
+    x += 1
+    y += 1
+}
+
+increment(x: &x, y: &y)
+print(x, y)
+
+//Deel 3 Error handeling
+enum StringConversionError: Error {
+    case nilParameter
+    case emptyParameter
+}
+
+func getUpperLowerCount(input: String?) throws -> (uppercase: String, lowercase: String, charCount: Int) {
+    guard let input = input else {
+        throw StringConversionError.nilParameter
+    }
+    
+    guard !input.isEmpty else {
+        throw StringConversionError.emptyParameter
+    }
+
+    let uppercase = input.uppercased()
+    let lowercase = input.lowercased()
+    let charCount = input.count
+
+    return (uppercase, lowercase, charCount)
+}
+
+do {
+    let result = try getUpperLowerCount(input: nil)
+    print("Uppercase: \(result.uppercase), Lowercase: \(result.lowercase), Count: \(result.charCount)")
+} catch StringConversionError.nilParameter {
+    print("Nil value parameter not allowed")
+} catch StringConversionError.emptyParameter {
+    print("Empty String parameter not allowed")
+} catch {
+    print("Unexpected error: \(error)")
+}
+
+do {
+    let result = try getUpperLowerCount(input: "")
+    print("Uppercase: \(result.uppercase), Lowercase: \(result.lowercase), Count: \(result.charCount)")
+} catch StringConversionError.nilParameter {
+    print("Nil value parameter not allowed")
+} catch StringConversionError.emptyParameter {
+    print("Empty String parameter not allowed")
+} catch {
+    print("Unexpected error: \(error)")
+}
+
+do {
+    let result = try getUpperLowerCount(input: "iOS 26")
+    print("Uppercase: \(result.uppercase), Lowercase: \(result.lowercase), Count: \(result.charCount)")
+} catch {
+    print("Error: \(error)")
+}
+
+//Deel 4: Structures and Classes
+struct Iphone{
+    
+}
+
+
 
 
 
